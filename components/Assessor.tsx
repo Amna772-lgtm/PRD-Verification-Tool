@@ -16,7 +16,6 @@ import { AgentList } from "./AgentList";
 import { HistoryView } from "./HistoryView";
 import { PrdInput } from "./PrdInput";
 import { ReportView } from "./ReportView";
-import { ThemeToggle } from "./ThemeToggle";
 
 export type AgentStates = Record<AgentId, { status: AgentStatus; detail?: string }>;
 
@@ -182,7 +181,6 @@ export function Assessor({ samples }: { samples: { flawed: string; strong: strin
             >
               History{history.length > 0 && ` (${history.length})`}
             </button>
-            <ThemeToggle />
           </nav>
         </div>
       </header>

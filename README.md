@@ -14,6 +14,31 @@ You need [Node.js](https://nodejs.org) 22 or later.
 
 The key stays on the server. Never share `.env.local`.
 
+### Optional settings
+
+Add these lines to `.env.local` to use other Gemini models, then restart `npm run dev`:
+
+```
+GEMINI_MODEL=gemini-3.8-flash
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
+```
+
+The values above are the defaults. The fallback model is used when the main one is rate-limited, overloaded or not available for your key.
+
+## Using the app
+
+1. **Add a PRD.** Paste it, or upload a PDF, DOCX, TXT or MD file. An uploaded file is turned into text in the editor, so you can check it first. **Load flawed sample** and **Load strong sample** fill in a test PRD.
+2. **Assess it.** The agent list shows each agent as Waiting, Checking, Done or Failed, and why it is waiting when Gemini is busy.
+3. **Read the report.** At the top are the verdict, the overall score and the reasons for the verdict. Below them are five tabs:
+   - **Findings**, filtered by severity or agent
+   - **Section scores**
+   - **Rewrites**, before and after
+   - **Feature map**, with the four validation ratings
+   - **Conflicts**
+4. **Fix and repeat.** **Edit PRD** goes back to the editor, and **View last report** returns to the report without a new run. If an agent failed, **Retry unfinished agents** runs only the missing ones.
+5. **Keep it.** **Download Markdown** saves the report as a `.md` file. **Print or save PDF** prints all five tabs, in black on white, without the browser's date, title or URL on the pages.
+6. **Find it later.** **History** in the header lists the last 20 reports, with their verdict and score. Open one, or delete it.
+
 ## How it works
 
 | Agent | Checks |
@@ -49,7 +74,14 @@ The ratings and severities come from AI, so the score of the same PRD can vary a
 - `lib/scoring.ts`: scores and verdict rules
 - `lib/quotes.ts`: the quote check
 - `lib/gemini.ts`: Gemini calls, retries and the fallback model
-- `samples/`: one flawed and one strong PRD
+- `lib/extract.ts`: reads text from uploaded files
+- `lib/export.ts`: the Markdown report
+- `lib/history.ts`: saving reports in the browser
+- `app/api/analyze/` and `app/api/extract/`: the server endpoints
+- `components/`: the screens
+- `samples/flawed-prd.md`: a weak PRD for a university library portal, with planted defects
+- `samples/good-prd.md`: a strong PRD for a class-change alert app
+- `tests/`: automated tests
 
 ## Checks
 
@@ -59,4 +91,9 @@ The ratings and severities come from AI, so the score of the same PRD can vary a
 
 - Files up to 4 MB, text from 50 words to 100,000 characters. Scanned PDFs have no text to read.
 - Google may use text sent through the free tier to improve its products. Do not submit confidential PRDs.
-- The report is not saved. Download it before closing the page.
+- Reports are saved only in this browser, never on the server. History keeps the last 20; when a new one is added, the oldest is removed. Another browser or device cannot see them, and clearing the browser's site data deletes them.
+- **Free-tier limits.** One report makes 5 Gemini requests, and the free tier allows only a small number of requests per model. When the main model's limit is used up, the app switches to the fallback model. When that one is overloaded, the agents wait and retry, so a run takes longer, and an agent can fail. If this happens:
+  - wait and use **Retry unfinished agents**, or
+  - set a different `GEMINI_MODEL`, or
+  - turn on billing in Google AI Studio.
+  You can see your current limits in AI Studio.
