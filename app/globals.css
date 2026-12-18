@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f4f5f7;
+  --ink: #151b2b;
+  --muted: #545d72;
+  --line: #d8dce5;
+  --field: #8089a0;
+  --action: #2346c7;
+  --action-ink: #ffffff;
+  --critical: #b3152a;
+  --high: #a8450a;
+  --medium: #7a5b00;
+  --low: #4a5570;
+  --good: #14694a;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151f;
+  --panel: #1a2030;
+  --ink: #eceff6;
+  --muted: #a6afc3;
+  --line: #313a4f;
+  --field: #77829c;
+  --action: #93abff;
+  --action-ink: #0f1628;
+  --critical: #ff8d98;
+  --high: #ffab73;
+  --medium: #e9c65a;
+  --low: #b3bdd4;
+  --good: #71d0a5;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-action: var(--action);
+  --color-action-ink: var(--action-ink);
+  --color-critical: var(--critical);
+  --color-high: var(--high);
+  --color-medium: var(--medium);
+  --color-low: var(--low);
+  --color-good: var(--good);
+  --font-sans: "IBM Plex Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 2px;
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1180px;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+@utility btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 550;
+  &:hover:not(:disabled) {
+    background: var(--panel);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+@utility btn-primary {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--action-ink);
+  &:hover:not(:disabled) {
+    background: var(--action);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: turn 0.9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 4s;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --panel: #f4f5f7;
+    --ink: #151b2b;
+    --muted: #545d72;
+    --line: #d8dce5;
+    --action: #2346c7;
+    --critical: #b3152a;
+    --high: #a8450a;
+    --medium: #7a5b00;
+    --low: #4a5570;
+    --good: #14694a;
+  }
+  body {
+    font-size: 11pt;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  article,
+  tr {
+    break-inside: avoid;
+  }
+}
