@@ -2,17 +2,11 @@
 
 import { useRef, useState } from "react";
 import { reportToMarkdown } from "@/lib/export";
-import { AGENT_INFO, SEVERITIES, type Report, type Verdict } from "@/lib/schemas";
+import { AGENT_INFO, SEVERITIES, type Report } from "@/lib/schemas";
 import { MAJOR_GAPS_BELOW, READY_FROM } from "@/lib/scoring";
 import { FindingsPanel } from "./FindingsPanel";
 import { ConflictsPanel, RewritesPanel, SectionsPanel, ValuePanel } from "./panels";
-
-// White text on these fields has at least 4.5:1 contrast in both themes.
-const VERDICT_COLOR: Record<Verdict, string> = {
-  "Ready for Engineering Handoff": "bg-[#14694a]",
-  "Needs Product Refinement": "bg-[#8a4b08]",
-  "Major Gaps / Re-scope Required": "bg-[#9c1427]",
-};
+import { NO_VERDICT_COLOR, VERDICT_COLOR } from "./verdict";
 
 function ScoreScale({ score }: { score: number }) {
   return (
@@ -81,7 +75,7 @@ export function ReportView({
 
   return (
     <main>
-      <div className={`text-white ${report.verdict ? VERDICT_COLOR[report.verdict] : "bg-[#3d4760]"}`}>
+      <div className={`text-white ${report.verdict ? VERDICT_COLOR[report.verdict] : NO_VERDICT_COLOR}`}>
         <div className="wrap grid items-center gap-x-12 gap-y-8 pt-9 pb-12 md:grid-cols-2">
           <div>
             <h1 className="text-3xl leading-tight font-semibold tracking-tight sm:text-[42px]">

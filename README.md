@@ -8,7 +8,7 @@ You need [Node.js](https://nodejs.org) 22 or later.
 
 1. Install the packages: `npm install`
 2. Get a free API key from [Google AI Studio](https://aistudio.google.com).
-3. Copy `.env.example` to `.env.local` and paste the key after `GEMINI_API_KEY=`.
+3. Copy and paste the key in `.env.local` after `GEMINI_API_KEY=`.
 4. Start the app: `npm run dev`
 5. Open http://localhost:3000
 

@@ -119,6 +119,18 @@
 }
 
 @media print {
+  /* Chrome (131 and later) leaves out its own header (date, page title) when the page
+     defines a top margin box, and its footer (URL, page number) when it defines a bottom
+     one. Both boxes are empty, so nothing is printed there. */
+  @page {
+    margin: 14mm 12mm;
+    @top-center {
+      content: "";
+    }
+    @bottom-center {
+      content: "";
+    }
+  }
   :root,
   :root[data-theme="dark"] {
     color-scheme: light;
